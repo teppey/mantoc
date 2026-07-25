@@ -1,12 +1,10 @@
 #!/usr/bin/env bash
 
-# mantoc - show manual pages toc
+# mantoc - show manpage section headers
 #
 # Usage: mantoc [-s] [-j] [mansect] page
 
 # TODO: manコマンドの終了コードをチェック
-# TODO: -s と -j を同時に指定するとサブセクションがインデントされない
-# TODO: -s と -j と同時に指定するとサブセクションのジャンプに失敗する
 
 exec_man() {
     local pattern=$1
@@ -27,8 +25,12 @@ show_toc() {
     if [[ "$subsect" = 0 ]]; then
         zgrep -i '^\.sh ' "$manfile" | sed -E -e 's/^\.sh +//i' -e 's/["\\]//g'
     else
-        zgrep -i '^\.s[hs] ' "$manfile" | sed -E -e 's/^\.sh +//i' -e 's/^\.ss +/    /i' -e 's/["\\]//g'
+        zgrep -i '^\.s[hs] ' "$manfile" | sed -E -e 's/^\.sh +//i' -e 's/^\.ss +/  /i' -e 's/["\\]//g'
     fi
+}
+
+usage() {
+    echo 'usage: mantoc [-j] [-s] [mansect] page'
 }
 
 opt_jump=0
@@ -40,16 +42,16 @@ while getopts js opt; do
         s)
             opt_subsect=1;;
         ?)
-            echo 'mantoc [-j] [-s] [mansect] page'
-            exit 2
+            usage
+            exit 1
             ;;
     esac
 done
 
 shift $(( $OPTIND - 1 ))
 if [ $# -lt 1 ]; then
-    echo 'mantoc [-j] [-s] [mansect] page'
-    exit 2
+    usage
+    exit 1
 fi
 
 arg_mansect=
@@ -71,13 +73,11 @@ if [[ "$opt_jump" = 0 ]]; then
     show_toc "$manfile" "$opt_subsect"
 else
     declare -A toc
-    while read -r -a words; do
-        num=${words[0]}
-        rest="${words[*]:1}"
-        toc[$num]="$rest"
-        printf '%4d %s\n' $num "$rest"
+    while IFS='	' read num rest; do
+        toc[$(echo $num)]=$(echo $rest)
+        printf '%4d %s\n' "$num" "$rest"
     done < <(show_toc "$manfile" "$opt_subsect" | cat -n)
     read -p 'Number: ' input < /dev/tty
-    pattern="^${toc[$input]}"
+    pattern="^\\s*${toc[$input]}$"
     exec_man "$pattern" "$arg_mansect" "$arg_page"
 fi
