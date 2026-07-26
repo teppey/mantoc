@@ -1,10 +1,8 @@
 #!/usr/bin/env bash
 
-# mantoc - show manpage section headers
+# mantoc - show and jump the manpage section headers
 #
 # Usage: mantoc [-s] [-j] [mansect] page
-
-# TODO: manコマンドの終了コードをチェック
 
 exec_man() {
     local pattern=$1
@@ -30,7 +28,7 @@ show_toc() {
 }
 
 usage() {
-    echo 'usage: mantoc [-j] [-s] [mansect] page'
+    echo 'usage: mantoc [-s] [-j] [mansect] page'
 }
 
 opt_jump=0
@@ -63,6 +61,7 @@ else
     arg_page=$1
 fi
 
+# TODO: check the man command's exit code
 manfile=$(man -w $arg_mansect $arg_page 2>/dev/null)
 if [ ! -f "$manfile" ]; then
     echo "No manual entry for $arg_page"

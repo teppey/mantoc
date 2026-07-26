@@ -1,1 +1,1 @@
-# mantoc - show manual pages toc
+# mantoc - show and jump the manpage section headers
