@@ -54,7 +54,7 @@ $ mantoc -j ls
   11 HISTORY
   12 BUGS
 Number: 6
-# -> lsのmanページのEXAMPLES セクションを表示
+# --> lsコマンドのmanページのEXAMPLES セクションを表示
 ```
 
 `-s`, `-j`オプションは同時に指定可能です。
