@@ -1,6 +1,6 @@
 # mantoc
 
-manページのセクションヘッダーを表示するBashスクリプトです。引数にmanページのページ名を指定して実行すると、そのmanページのセクションヘッダーのリストを表示します。
+This is a Bash script that displays the section headers of a man page. When executed with a man page name as an argument, it lists the section headers for that man page.
 
 ```
 $ mantoc ls
@@ -18,7 +18,7 @@ HISTORY
 BUGS
 ```
 
-`-s` オプションを指定するとサブセクションも表示されます。
+The `-s` option also displays subsections.
 
 ```
 $ mantoc -s ls
@@ -37,7 +37,7 @@ HISTORY
 BUGS
 ```
 
-`-j` オプションを指定すると数字とともにセクションヘッダーのリストが表示され、最後に数字を入力ためのプロンプトが表示されます。このプロンプトにセクションヘッダーの数字を入力すると、manページの該当セクションにジャンプします。
+The `-j` option displays a list of section headers along with a number, followed by a prompt for a number. Entering the section header number at this prompt will jump to that section of the man page.
 
 ```
 $ mantoc -j ls
@@ -54,11 +54,11 @@ $ mantoc -j ls
   11 HISTORY
   12 BUGS
 Number: 6
-# --> lsコマンドのmanページのEXAMPLES セクションを表示
+# -> Display the EXAMPLES section of the ls command man page
 ```
 
-`-s`, `-j`オプションは同時に指定可能です。
+`-s` and `-j` options can be specified at the same time.
 
 ## Install
 
-mantocファイルをPATH環境変数の通ったディレクトリに置き、実行権限を付与してください。
+Place the mantoc file in a directory included in the PATH environment variable and give it execution permission.
